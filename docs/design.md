@@ -19,8 +19,8 @@
 - Pointing at an emote, on the wheel or in the list, shows what you read with a target and with none.
   - The tooltip has the shape of the game's own options, a white title, then a white label and gold text for each line.
   - No game function gives these lines, so they ship from the game's `EmotesText` and `EmotesTextData` tables. The tooltip names your target when you have one.
-  - They are English, so another language shows the command alone.
-  - `/stand`, `/sit`, `/lean`, `/train` and the faction cries have no line in those tables, and some calls have one only without a target.
+  - They are English, so another language shows no tooltip.
+  - `/stand`, `/sit`, `/lean`, `/train` and the faction cries have no line in those tables, so they show no tooltip, and some calls have one only without a target.
 - `C_ChatInfo.PerformEmote` is called with no target, as Blizzard's radial does.
 - The sections grey out while `C_RestrictedActions` says chat is restricted, because the game then refuses emotes from an addon.
 

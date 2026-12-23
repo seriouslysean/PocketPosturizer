@@ -23,8 +23,10 @@ local function AddRow(parent, token, x, y)
 	row.mark:Hide()
 	row:SetScript("OnClick", function() ns.AssignEmote(token) end)
 	row:SetScript("OnEnter", function()
-		GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-		ns.FillTooltip(token)
+		if ns.HasTooltip(token) then
+			GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+			ns.FillTooltip(token)
+		end
 	end)
 	row:SetScript("OnLeave", GameTooltip_Hide)
 	return row

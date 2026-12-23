@@ -99,7 +99,7 @@ end
 -- side with more screen, as for a bag item (ContainerFrame.lua).
 function WheelMixin:RefreshTooltip()
 	local token = self.pointed and self:Token(self.pointed)
-	if not token or (self.locked and not self.editing) then
+	if not token or not ns.HasTooltip(token) or (self.locked and not self.editing) then
 		if GameTooltip:IsOwned(self) then
 			GameTooltip:Hide()
 		end
