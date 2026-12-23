@@ -1,4 +1,4 @@
-package-as: EmoteRadial
+package-as: PocketPosturizer
 
 # The players' changelog, in place of the commit messages.
 manual-changelog:

@@ -5,7 +5,7 @@ ns.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 
 -- The module's record, from file load on: every file names the module to the kit with ns.module. The class
 -- is the one whose color the name takes in chat.
-ns.module = toolkit:NewModule(addonName, "ROGUE", "emoteradial")
+ns.module = toolkit:NewModule(addonName, "ROGUE", "pocketposturizer")
 
 -- The emotes of Blizzard's gamepad radial, in its order from the right, counterclockwise (GamepadRadial.lua).
 local DEFAULT_WHEEL = { "DANCE", "POINT", "WAVE", "KNEEL", "TRAIN", "CHICKEN", "ANGRY", "CHEER" }

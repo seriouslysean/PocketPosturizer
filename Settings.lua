@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-local MACRO_NAME = "ER"
+local MACRO_NAME = "PP"
 local MACRO_ICON = 3750314 -- the icon of every emote on Blizzard's gamepad radial (GamepadRadial.lua)
 local PER_CHARACTER = false
 

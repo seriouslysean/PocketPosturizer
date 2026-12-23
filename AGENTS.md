@@ -1,4 +1,4 @@
-# Emote Radial
+# Pocket Posturizer
 
 A WoW Forever addon. A wheel of emotes you choose, one key away.
 

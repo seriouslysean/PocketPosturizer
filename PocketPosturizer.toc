@@ -1,14 +1,14 @@
 ## Interface: 16001
-## Title: Emote Radial
+## Title: Pocket Posturizer
 ## Notes: A wheel of emotes you choose, one key away.
 ## Category: Jig Boltgrip's Toolkit
 ## Author: Jig Boltgrip
 ## Version: @project-version@
 ## X-License: GPL-3.0
-## X-Website: https://github.com/seriouslysean/EmoteRadial
-## SavedVariables: EmoteRadialDB
-## SavedVariablesPerCharacter: EmoteRadialCharDB
-## IconTexture: Interface\Icons\INV_Misc_Gear_01
+## X-Website: https://github.com/seriouslysean/PocketPosturizer
+## SavedVariables: PocketPosturizerDB
+## SavedVariablesPerCharacter: PocketPosturizerCharDB
+## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
 ## AddonCompartmentFunc: JigBoltgripToolkit_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: JigBoltgripToolkit_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: JigBoltgripToolkit_OnAddonCompartmentLeave
