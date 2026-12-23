@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Pocket Posturizer
-## Notes: A wheel of emotes you choose, one key away.
+## Notes: Too busy smashing to be polite? Pocket Posturizer keeps eight emotes at hand, so you can wave, cheer or say thanks in a flash.
 ## Category: Jig Boltgrip's Toolkit
 ## Author: Jig Boltgrip
 ## Version: @project-version@
@@ -8,7 +8,7 @@
 ## X-Website: https://github.com/seriouslysean/PocketPosturizer
 ## SavedVariables: PocketPosturizerDB
 ## SavedVariablesPerCharacter: PocketPosturizerCharDB
-## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
+## IconTexture: Interface\AddOns\PocketPosturizer\Art\Icon
 ## AddonCompartmentFunc: JigBoltgripToolkit_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: JigBoltgripToolkit_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: JigBoltgripToolkit_OnAddonCompartmentLeave
