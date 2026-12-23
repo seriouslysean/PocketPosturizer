@@ -1,11 +1,14 @@
 local addonName, ns = ...
 local toolkit = ns.toolkit
--- The toolkit's work file (Libs/JigBoltgripToolkit/Work.lua) has set ns.toolkit by now; the locale is looked up once.
 ns.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 
 -- The module's record, from file load on: every file names the module to the kit with ns.module. The class
 -- is the one whose color the name takes in chat.
 ns.module = toolkit:NewModule(addonName, "ROGUE", "pocketposturizer")
+
+function ns.module.state()
+	return "stay_open", ns.options.stayOpen
+end
 
 -- The emotes of Blizzard's gamepad radial, in its order from the right, counterclockwise (GamepadRadial.lua).
 local DEFAULT_WHEEL = { "DANCE", "POINT", "WAVE", "KNEEL", "TRAIN", "CHICKEN", "ANGRY", "CHEER" }
@@ -22,6 +25,9 @@ toolkit:EventFrame(ns.module, {
 	-- The key binding row needs Bindings.xml read, which is after this addon's own load.
 	PLAYER_LOGIN = function()
 		ns.InitSettings()
+	end,
+	PLAYER_TARGET_CHANGED = function()
+		ns.RefreshTooltip()
 	end,
 	ADDON_RESTRICTION_STATE_CHANGED = function(kind, state)
 		if kind == Enum.AddOnRestrictionType.Chat then

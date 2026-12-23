@@ -12,7 +12,7 @@
 
 ## Emote text
 
-`tools/emotetext.py` writes `Data/EmoteText.lua` from the game's tables. Its header has the commands. Run it for each client build.
+`tools/emotetext.py` writes `Data/EmoteText.lua` from the game's tables. Its header has the commands. Run it for each client build. It refuses to remove or change a line without `--accept`.
 
 ## Development commands
 

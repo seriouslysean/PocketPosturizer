@@ -11,7 +11,7 @@ read_globals = {
 	"GameTooltip", "GameTooltip_AddBlankLineToTooltip", "GameTooltip_AddNormalLine", "GameTooltip_Hide", "GameTooltip_SetTitle",
 	"GetLocale", "RADIAL_LABEL_NO_TARGET", "TARGET", "UnitName",
 	"GetMacroInfo", "GetNumMacros", "HIGHLIGHT_FONT_COLOR", "InCombatLockdown", "InputUtil", "LibStub",
-	"MAXEMOTEINDEX", "Mixin", "NORMAL_FONT_COLOR", "PlaySound", "SOUNDKIT", "tContains", "TextEmoteSpeechList",
+	"MAXEMOTEINDEX", "Mixin", "NORMAL_FONT_COLOR", "PlaySound", "SOUNDKIT", "strtrim", "tContains", "TextEmoteSpeechList",
 	"UIParent", "UnitFactionGroup", "VOICEMACRO_LABEL",
 }
 files["tests"] = { std = "+busted" }

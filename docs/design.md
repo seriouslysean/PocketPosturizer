@@ -7,7 +7,7 @@ The device is a pocket watch that keeps eight poses and jolts its owner into the
 - One wheel of 8 emotes, saved for the account.
 - Hold the key, point and let go to send. Letting go at the center sends nothing.
 - With "Keep Wheel Open" on, press to open, click emotes and press again to close.
-- It opens at the pointer, as the game's ping wheel does. Near a screen edge it moves in, and nothing is picked until the pointer moves.
+- It opens at the pointer, as the game's ping wheel does. Near a screen edge it moves in, and nothing is picked until the pointer moves. The editor opens mid-screen and picks at once.
 - It uses the art and geometry of Blizzard's gamepad radial (`Blizzard_Gamepad/UI/Radials/GamepadRadial.xml`) at 0.7 of its size. The ping wheel's art has 4 sections only on this client.
 - Blizzard's own radial is left alone. Its emotes are a file local, and writing into its tables taints the gamepad.
 - Mouse and keyboard only for now. A controller wheel would open full screen.
@@ -18,7 +18,8 @@ The device is a pocket watch that keeps eight poses and jolts its owner into the
 - The list holds the chat menu's two groups under its headings (`ChatEmoteConstants.lua`, `ChatFrameMenuButton.lua`), and Angry, which Blizzard's radial has and the menu lacks.
 - Pointing at an emote, on the wheel or in the list, shows what you read with a target and with none.
   - The tooltip has the shape of the game's own options, a white title, then a white label and gold text for each line.
-  - No game function gives these lines, so they ship from the game's `EmotesText` and `EmotesTextData` tables. The tooltip names your target when you have one.
+  - No game function gives these lines, so they ship from the game's `EmotesText` and `EmotesTextData` tables. The tooltip names the current target.
+  - This is the one data file with words in place of IDs, because the client has no lookup for them.
   - They are English, so another language shows no tooltip.
   - `/stand`, `/sit`, `/lean`, `/train` and the faction cries have no line in those tables, so they show no tooltip, and some calls have one only without a target.
 - `C_ChatInfo.PerformEmote` is called with no target, as Blizzard's radial does.

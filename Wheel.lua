@@ -1,7 +1,7 @@
 local addonName, ns = ...
 local toolkit = ns.toolkit
 
--- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml).
+-- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml), each art at its atlas's own size.
 local SECTIONS = 8
 local SECTION_ANGLE = 360 / SECTIONS
 local SECTION_DISTANCE = 150
@@ -69,7 +69,9 @@ end
 
 function WheelMixin:Token(index)
 	local token = ns.db.wheel[index]
-	return token and ns.EmoteForCharacter(token)
+	token = token and ns.EmoteForCharacter(token)
+	-- A saved emote a client update took away counts as empty.
+	return token and ns.EmoteCommand(token) and token
 end
 
 -- Editing sends nothing, so a chat restriction does not grey it.
@@ -224,14 +226,11 @@ local function Wheel()
 	return wheel
 end
 
-local function ChatLocked()
-	return C_RestrictedActions.IsAddOnRestrictionActive(Enum.AddOnRestrictionType.Chat)
-end
-
 local function Show(self, x, y, clickable)
-	self.locked = ChatLocked()
+	self.locked = C_RestrictedActions.IsAddOnRestrictionActive(Enum.AddOnRestrictionType.Chat)
 	self.startX, self.startY = InputUtil.GetCursorPosition(UIParent)
-	self.moved = false
+	-- The editor opens away from the pointer, so its first click counts.
+	self.moved = self.editing ~= nil
 	self:EnableMouse(clickable)
 	self:ClearAllPoints()
 	self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x, y)
