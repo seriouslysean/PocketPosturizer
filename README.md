@@ -1,6 +1,6 @@
 # Pocket Posturizer
 
-Too busy smashing to be polite? Pocket Posturizer keeps eight emotes at hand, so you can wave, cheer or say thanks in a flash.
+Hands too full to wave or say thanks? Pocket Posturizer zaps you into the perfect pose!
 
 > The name's Jig Boltgrip! I make gadgets to make my life easier. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
 >

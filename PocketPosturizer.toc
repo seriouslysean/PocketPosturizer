@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Pocket Posturizer
-## Notes: Too busy smashing to be polite? Pocket Posturizer keeps eight emotes at hand, so you can wave, cheer or say thanks in a flash.
+## Notes: Hands too full to wave or say thanks? Pocket Posturizer zaps you into the perfect pose!
 ## Category: Jig Boltgrip's Toolkit
 ## Author: Jig Boltgrip
 ## Version: @project-version@
