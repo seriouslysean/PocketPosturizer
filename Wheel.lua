@@ -1,7 +1,8 @@
 local addonName, ns = ...
 local toolkit = ns.toolkit
 
--- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml), each art at its atlas's own size.
+-- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml). The sizes are the atlases' widths in
+-- UiTextureAtlasMember, build 1.60.1.71619.
 local SECTIONS = 8
 local SECTION_ANGLE = 360 / SECTIONS
 local SECTION_DISTANCE = 150
@@ -226,14 +227,13 @@ local function Wheel()
 	return wheel
 end
 
-local function Show(self, x, y, clickable)
+-- Place the wheel before calling this.
+local function Show(self, clickable)
 	self.locked = C_RestrictedActions.IsAddOnRestrictionActive(Enum.AddOnRestrictionType.Chat)
 	self.startX, self.startY = InputUtil.GetCursorPosition(UIParent)
 	-- The editor opens away from the pointer, so its first click counts.
 	self.moved = self.editing ~= nil
 	self:EnableMouse(clickable)
-	self:ClearAllPoints()
-	self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x, y)
 	self:Show()
 	self:Raise()
 	self:Refresh()
@@ -244,8 +244,8 @@ local function OpenAtPointer(holding)
 	local self = Wheel()
 	self.holding = holding
 	self:SetFrameStrata("DIALOG")
-	local x, y = InputUtil.GetCursorPosition(UIParent)
-	Show(self, x, y, not holding)
+	InputUtil.AnchorRegionToCursor(self, "CENTER")
+	Show(self, not holding)
 	ns.module.log.working("wheel opened", "hold", holding, "locked", self.locked, "combat", (InCombatLockdown()))
 end
 
@@ -264,8 +264,9 @@ function ns.EditWheel()
 	local list = ns.WheelList()
 	self:SetFrameStrata("FULLSCREEN_DIALOG")
 	self.editing = 1
-	local x, y = UIParent:GetCenter()
-	Show(self, x - list:GetWidth() / 2, y, true)
+	self:ClearAllPoints()
+	self:SetPoint("CENTER", UIParent, "CENTER", -list:GetWidth() / 2, 0)
+	Show(self, true)
 	list:ClearAllPoints()
 	list:SetPoint("LEFT", self, "RIGHT")
 	list:Show()
