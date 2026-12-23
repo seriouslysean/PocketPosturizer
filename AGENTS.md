@@ -1,6 +1,6 @@
 # Pocket Posturizer
 
-A WoW Forever addon. A wheel of emotes you choose, one key away.
+A WoW Forever addon. Opens a wheel of emotes at the pointer.
 
 Client: WoW Forever 1.60.1 (Interface 16001). Blizzard's UI source for this client: [Gethe/wow-ui-source, `forever` branch](https://github.com/Gethe/wow-ui-source/tree/forever).
 

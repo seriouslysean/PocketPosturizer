@@ -72,23 +72,28 @@ function WheelMixin:Token(index)
 	return token and ns.EmoteForCharacter(token)
 end
 
+-- Editing sends nothing, so a chat restriction does not grey it.
+function WheelMixin:IsGreyed()
+	return self.locked and not self.editing
+end
+
 function WheelMixin:Refresh()
+	local greyed = self:IsGreyed()
 	for index, label in ipairs(self.labels) do
 		local token = self:Token(index)
-		local shaded = self.locked and not self.editing
 		label:SetText(token and ns.EmoteCommand(token) or self.editing and EMPTY or "")
 		local color = NORMAL_FONT_COLOR
-		if shaded or not token then
+		if greyed or not token then
 			color = DISABLED_FONT_COLOR
 		elseif index == self.pointed then
 			color = HIGHLIGHT_FONT_COLOR
 		end
 		label:SetTextColor(color:GetRGB())
-		self.shades[index]:SetShown(shaded)
+		self.shades[index]:SetShown(greyed)
 	end
 	-- Editing keeps the art on the section being set, and the pointed one shows by its text.
 	local lit = self.editing or self.pointed
-	self.highlight:SetShown(lit ~= nil and not (self.locked and not self.editing))
+	self.highlight:SetShown(lit ~= nil and not greyed)
 	if lit then
 		PlaceSectionArt(self.highlight, lit)
 	end
@@ -99,7 +104,7 @@ end
 -- side with more screen, as for a bag item (ContainerFrame.lua).
 function WheelMixin:RefreshTooltip()
 	local token = self.pointed and self:Token(self.pointed)
-	if not token or not ns.HasTooltip(token) or (self.locked and not self.editing) then
+	if not token or not ns.HasTooltip(token) or self:IsGreyed() then
 		if GameTooltip:IsOwned(self) then
 			GameTooltip:Hide()
 		end

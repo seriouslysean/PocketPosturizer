@@ -1,6 +1,6 @@
 # Design
 
-The device is a pocket watch that keeps eight poses and jolts its owner into the one its hand points at. The labels are placeholders until chosen.
+The device is a pocket watch that keeps eight poses and jolts its owner into the one its hand points at.
 
 ## The wheel
 
