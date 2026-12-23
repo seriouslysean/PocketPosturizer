@@ -4,9 +4,10 @@ local _, ns = ...
 local TEXT = GetLocale() == "enUS" and ns.EMOTE_TEXT or {}
 local NO_NAME = "<" .. TARGET .. ">"
 
-local function AddVariant(heading, text)
-	GameTooltip_AddNormalLine(GameTooltip, heading)
-	GameTooltip_AddHighlightLine(GameTooltip, text)
+-- The shape of an option's lines under its setting (Blizzard_Settings.lua, CreateOptionsInitTooltip).
+local function AddVariant(label, text)
+	GameTooltip_AddBlankLineToTooltip(GameTooltip)
+	GameTooltip_AddNormalLine(GameTooltip, ("%s: %s"):format(HIGHLIGHT_FONT_COLOR:WrapTextInColorCode(label), text))
 end
 
 -- Fills the tooltip its caller has placed: the command, then what you read with a target and with none.

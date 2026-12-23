@@ -17,6 +17,7 @@
 - A section shows the game's slash command (`EMOTEn_CMD1`). The game has no icon for each emote, and Blizzard's radial shows one icon for all 8.
 - The list holds the chat menu's two groups under its headings (`ChatEmoteConstants.lua`, `ChatFrameMenuButton.lua`), and Angry, which Blizzard's radial has and the menu lacks.
 - Pointing at an emote, on the wheel or in the list, shows what you read with a target and with none.
+  - The tooltip has the shape of the game's own options, a white title, then a white label and gold text for each line.
   - No game function gives these lines, so they ship from the game's `EmotesText` and `EmotesTextData` tables. The tooltip names your target when you have one.
   - They are English, so another language shows the command alone.
   - `/stand`, `/sit`, `/lean`, `/train` and the faction cries have no line in those tables, and some calls have one only without a target.

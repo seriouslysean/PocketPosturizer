@@ -95,7 +95,8 @@ function WheelMixin:Refresh()
 	self:RefreshTooltip()
 end
 
--- Beside the wheel, so no section is covered: on the left while editing, as the list is on the right, or with no room.
+-- Beside the wheel, so no section is covered: on the left while editing, as the list is on the right, and otherwise on the
+-- side with more screen, as for a bag item (ContainerFrame.lua).
 function WheelMixin:RefreshTooltip()
 	local token = self.pointed and self:Token(self.pointed)
 	if not token or (self.locked and not self.editing) then
@@ -105,13 +106,12 @@ function WheelMixin:RefreshTooltip()
 		return
 	end
 	GameTooltip:SetOwner(self, "ANCHOR_NONE")
-	ns.FillTooltip(token)
-	GameTooltip:ClearAllPoints()
-	if self.editing or self:GetRight() + GameTooltip:GetWidth() > UIParent:GetRight() then
+	if self.editing or self:GetCenter() > UIParent:GetWidth() / 2 then
 		GameTooltip:SetPoint("RIGHT", self, "LEFT")
 	else
 		GameTooltip:SetPoint("LEFT", self, "RIGHT")
 	end
+	ns.FillTooltip(token)
 end
 
 -- The section the pointer is over, or nil at the center, before it moves, and past the rim of a wheel that takes clicks.
