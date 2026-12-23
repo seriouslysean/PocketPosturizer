@@ -1,0 +1,13 @@
+local addonName = ...
+local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
+L["%s is already in your macros."] = true
+L["%s macro created in General Macros. Drag it to an action bar."] = true
+L["Choose the emotes on your wheel"] = true
+L["Create"] = true
+L["Create the emote wheel macro in General Macros"] = true
+L["Emote Wheel"] = true
+L["Emote Wheel Macro"] = true
+L["Keep Wheel Open"] = true
+L["Keep the wheel open after you release its key, until you press it again."] = true
+L["Open Emote Wheel"] = true
+L["Your general macros are full."] = true

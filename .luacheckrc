@@ -1,0 +1,15 @@
+-- Lint for the client's Lua 5.1; embedded libraries are linted by their own authors.
+-- `globals` lists the only globals the addon sets; add each game global it reads to `read_globals`.
+std = "lua51"
+exclude_files = { "Libs/JigBoltgripToolkit", "Libs/AceLocale-3.0", "Libs/LibStub" }
+globals = { "EmoteRadialDB", "EmoteRadialCharDB", "UISpecialFrames" }
+max_line_length = false
+ignore = { "21./self", "212" }
+read_globals = {
+	"C_ChatInfo", "C_RestrictedActions", "C_Texture", "Constants", "CreateFrame", "CreateMacro", "debugprofilestop",
+	"DISABLED_FONT_COLOR", "EDIT", "EMOTE_MESSAGE", "EmoteList", "EMPTY", "Enum", "ERR_NOT_IN_COMBAT", "EventUtil",
+	"GetMacroInfo", "GetNumMacros", "HIGHLIGHT_FONT_COLOR", "InCombatLockdown", "InputUtil", "LibStub",
+	"MAXEMOTEINDEX", "Mixin", "NORMAL_FONT_COLOR", "PlaySound", "SOUNDKIT", "tContains", "TextEmoteSpeechList",
+	"UIParent", "UnitFactionGroup", "VOICEMACRO_LABEL",
+}
+files["tests"] = { std = "+busted" }
