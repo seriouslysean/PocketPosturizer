@@ -6,6 +6,7 @@
 ## Version: @project-version@
 ## X-License: GPL-3.0
 ## X-Website: https://github.com/seriouslysean/PocketPosturizer
+## X-Curse-Project-ID: 1898694
 ## SavedVariables: PocketPosturizerDB
 ## SavedVariablesPerCharacter: PocketPosturizerCharDB
 ## IconTexture: Interface\AddOns\PocketPosturizer\Art\Icon
