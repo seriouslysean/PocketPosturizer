@@ -8,6 +8,8 @@ ignore = { "21./self", "212" }
 read_globals = {
 	"C_ChatInfo", "C_RestrictedActions", "C_Texture", "Constants", "CreateFrame", "CreateMacro", "debugprofilestop",
 	"DISABLED_FONT_COLOR", "EDIT", "EMOTE_MESSAGE", "EmoteList", "EMPTY", "Enum", "ERR_NOT_IN_COMBAT", "EventUtil",
+	"GameTooltip", "GameTooltip_AddHighlightLine", "GameTooltip_AddNormalLine", "GameTooltip_Hide", "GameTooltip_SetTitle",
+	"GetLocale", "RADIAL_LABEL_NO_TARGET", "TARGET", "UnitName",
 	"GetMacroInfo", "GetNumMacros", "HIGHLIGHT_FONT_COLOR", "InCombatLockdown", "InputUtil", "LibStub",
 	"MAXEMOTEINDEX", "Mixin", "NORMAL_FONT_COLOR", "PlaySound", "SOUNDKIT", "tContains", "TextEmoteSpeechList",
 	"UIParent", "UnitFactionGroup", "VOICEMACRO_LABEL",

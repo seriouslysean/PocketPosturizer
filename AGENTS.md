@@ -69,6 +69,8 @@ This module has no rules of its own yet.
 
 - `Core.lua` names the module to the toolkit and loads the saved data.
 - `Emotes.lua` reads the game's emotes and their commands.
+- `Data/EmoteText.lua` holds what the game prints for each emote, written by `tools/emotetext.py`.
+- `Tooltip.lua` fills an emote's tooltip.
 - `Wheel.lua` holds the wheel and the button its key presses.
 - `List.lua` holds the emote list beside the wheel.
 - `Settings.lua` holds the options page and the chat commands.

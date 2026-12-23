@@ -92,6 +92,26 @@ function WheelMixin:Refresh()
 	if lit then
 		PlaceSectionArt(self.highlight, lit)
 	end
+	self:RefreshTooltip()
+end
+
+-- Beside the wheel, so no section is covered: on the left while editing, as the list is on the right, or with no room.
+function WheelMixin:RefreshTooltip()
+	local token = self.pointed and self:Token(self.pointed)
+	if not token or (self.locked and not self.editing) then
+		if GameTooltip:IsOwned(self) then
+			GameTooltip:Hide()
+		end
+		return
+	end
+	GameTooltip:SetOwner(self, "ANCHOR_NONE")
+	ns.FillTooltip(token)
+	GameTooltip:ClearAllPoints()
+	if self.editing or self:GetRight() + GameTooltip:GetWidth() > UIParent:GetRight() then
+		GameTooltip:SetPoint("RIGHT", self, "LEFT")
+	else
+		GameTooltip:SetPoint("LEFT", self, "RIGHT")
+	end
 end
 
 -- The section the pointer is over, or nil at the center, before it moves, and past the rim of a wheel that takes clicks.
@@ -127,6 +147,7 @@ end
 function WheelMixin:OnHide()
 	self.holding = false
 	self.pointed = nil
+	self:RefreshTooltip()
 	if self.editing then
 		self.editing = nil
 		ns.HideList()

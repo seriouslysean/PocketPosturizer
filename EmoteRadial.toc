@@ -20,7 +20,9 @@ Libs\JigBoltgripToolkit\Work.lua
 
 Locales\enUS.lua
 Core.lua
+Data\EmoteText.lua
 Emotes.lua
+Tooltip.lua
 Wheel.lua
 List.lua
 Settings.lua

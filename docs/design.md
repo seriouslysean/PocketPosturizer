@@ -16,6 +16,10 @@
 
 - A section shows the game's slash command (`EMOTEn_CMD1`). The game has no icon for each emote, and Blizzard's radial shows one icon for all 8.
 - The list holds the chat menu's two groups under its headings (`ChatEmoteConstants.lua`, `ChatFrameMenuButton.lua`), and Angry, which Blizzard's radial has and the menu lacks.
+- Pointing at an emote, on the wheel or in the list, shows what you read with a target and with none.
+  - No game function gives these lines, so they ship from the game's `EmotesText` and `EmotesTextData` tables. The tooltip names your target when you have one.
+  - They are English, so another language shows the command alone.
+  - `/stand`, `/sit`, `/lean`, `/train` and the faction cries have no line in those tables, and some calls have one only without a target.
 - `C_ChatInfo.PerformEmote` is called with no target, as Blizzard's radial does.
 - The sections grey out while `C_RestrictedActions` says chat is restricted, because the game then refuses emotes from an addon.
 
@@ -28,7 +32,5 @@
 
 ## Not seen in game
 
-- The art drawing, and the longest commands fitting a section.
 - An emote sent in combat outside an instance.
-- The key's release arriving while the wheel is up.
-- The wheel and the list showing above the Options window.
+- The tooltip beside the wheel at each screen edge.

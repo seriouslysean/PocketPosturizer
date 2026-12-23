@@ -8,6 +8,10 @@
 
 - `scripts/check` runs the toolkit's shared module check. The pre-push hook and CI run the same.
 
+## Emote text
+
+`tools/emotetext.py` writes `Data/EmoteText.lua` from the game's tables. Its header has the commands. Run it for each client build.
+
 ## Development commands
 
 - `/emoteradial help` lists them.
