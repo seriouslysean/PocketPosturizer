@@ -7,7 +7,11 @@ ns.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 ns.module = toolkit:NewModule(addonName, "ROGUE", "pocketposturizer")
 
 function ns.module.state()
-	return "stay_open", ns.options.stayOpen
+	local tokens = {}
+	for index, token in ipairs(ns.db.wheel) do
+		tokens[index] = token or "none"
+	end
+	return "stay_open", ns.options.stayOpen, "key", GetBindingKey(ns.BINDING), "wheel", table.concat(tokens, ",")
 end
 
 -- The emotes of Blizzard's gamepad radial, in its order from the right, counterclockwise (GamepadRadial.lua).

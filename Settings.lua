@@ -5,22 +5,22 @@ local MACRO_NAME = "PP"
 local MACRO_ICON = 3750314 -- the icon of every emote on Blizzard's gamepad radial (GamepadRadial.lua)
 local PER_CHARACTER = false
 
--- The name of the player's macro for the wheel, which they may have changed.
-local function MacroName()
+-- By its text, because the player may have renamed it.
+local function HasMacro()
 	for index = 1, (GetNumMacros()) do
-		local name, _, body = GetMacroInfo(index)
+		local _, _, body = GetMacroInfo(index)
 		if body and strtrim(body) == ns.MACRO_TEXT then
-			return name
+			return true
 		end
 	end
+	return false
 end
 
 local function MakeMacro()
-	local existing = MacroName()
 	if InCombatLockdown() then
 		ns.toolkit:Print(ERR_NOT_IN_COMBAT)
-	elseif existing then
-		ns.toolkit:Print(L["%s is already in your macros."]:format(existing))
+	elseif HasMacro() then
+		ns.toolkit:Print(L["%s is already in your macros."]:format(L["Emote Wheel Macro"]))
 	elseif GetNumMacros() >= Constants.MacroConsts.MAX_ACCOUNT_MACROS then
 		ns.toolkit:Print(L["Your general macros are full."])
 	else

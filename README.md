@@ -1,5 +1,9 @@
 # Pocket Posturizer
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-Pocket%20Posturizer-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/pocket-posturizer)
+[![Version](https://img.shields.io/github/v/tag/seriouslysean/PocketPosturizer?label=version&sort=semver)](https://github.com/seriouslysean/PocketPosturizer/releases)
+[![GitHub stars](https://img.shields.io/github/stars/seriouslysean/PocketPosturizer?style=social)](https://github.com/seriouslysean/PocketPosturizer)
+
 Hands too full to wave or say thanks? Pocket Posturizer zaps you into the perfect pose!
 
 > The name's Jig Boltgrip! When something bugs me, I make a gadget for it. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
@@ -24,7 +28,7 @@ Hands too full to wave or say thanks? Pocket Posturizer zaps you into the perfec
 
 ## Install
 
-No release yet.
+Get it from [CurseForge](https://www.curseforge.com/wow/addons/pocket-posturizer), or download the latest [release](https://github.com/seriouslysean/PocketPosturizer/releases) and put the `PocketPosturizer` folder in the game's `Interface/AddOns` folder.
 
 ## Bugs, Suggestions?
 

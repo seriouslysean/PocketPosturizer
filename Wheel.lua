@@ -167,7 +167,7 @@ function WheelMixin:Send()
 	local index = self.pointed
 	local token = index and self:Token(index)
 	if not token then
-		ns.module.log.working("emote not sent", "reason", index and "empty" or "center")
+		ns.module.log.beta("emote not sent", "reason", index and "empty" or "center")
 		return
 	end
 	if self.locked then
@@ -176,7 +176,8 @@ function WheelMixin:Send()
 	end
 	-- With no target named, the game uses the player's own, or nobody. True back means the game refused it.
 	local refused = C_ChatInfo.PerformEmote(token)
-	ns.module.log.beta("emote sent", "emote", token, "refused", refused == true, "combat", (InCombatLockdown()))
+	ns.module.log.beta("emote sent", "emote", token, "refused", refused == true, "targeted", UnitExists("target"),
+		"combat", (InCombatLockdown()))
 end
 
 function WheelMixin:OnClick(button)
@@ -202,7 +203,7 @@ end
 
 function WheelMixin:Assign(token)
 	ns.db.wheel[self.editing] = token
-	ns.module.log.working("section set", "section", self.editing, "emote", token or "none")
+	ns.module.log.beta("section set", "section", self.editing, "emote", token or "none")
 	self:Refresh()
 	ns.MarkList(token)
 end
@@ -246,7 +247,12 @@ local function OpenAtPointer(holding)
 	self:SetFrameStrata("DIALOG")
 	InputUtil.AnchorRegionToCursor(self, "CENTER")
 	Show(self, not holding)
-	ns.module.log.working("wheel opened", "hold", holding, "locked", self.locked, "combat", (InCombatLockdown()))
+	if ns.module.log.BETA then
+		-- The two points differ where the screen's edge moved the wheel in.
+		local x, y = self:GetCenter()
+		ns.module.log.beta("wheel opened", "hold", holding, "locked", self.locked, "combat", (InCombatLockdown()),
+			"pointer_x", self.startX, "pointer_y", self.startY, "wheel_x", x, "wheel_y", y)
+	end
 end
 
 local function Toggle()
@@ -271,6 +277,7 @@ function ns.EditWheel()
 	list:SetPoint("LEFT", self, "RIGHT")
 	list:Show()
 	self:Choose(1)
+	ns.module.log.beta("editor opened", "combat", (InCombatLockdown()))
 end
 
 function ns.AssignEmote(token)

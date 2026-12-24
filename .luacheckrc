@@ -10,8 +10,8 @@ read_globals = {
 	"DISABLED_FONT_COLOR", "EDIT", "EMOTE_MESSAGE", "EmoteList", "EMPTY", "Enum", "ERR_NOT_IN_COMBAT", "EventUtil",
 	"GameTooltip", "GameTooltip_AddBlankLineToTooltip", "GameTooltip_AddNormalLine", "GameTooltip_Hide", "GameTooltip_SetTitle",
 	"GetLocale", "RADIAL_LABEL_NO_TARGET", "TARGET", "UnitName",
-	"GetMacroInfo", "GetNumMacros", "HIGHLIGHT_FONT_COLOR", "InCombatLockdown", "InputUtil", "LibStub",
+	"GetBindingKey", "GetMacroInfo", "GetNumMacros", "HIGHLIGHT_FONT_COLOR", "InCombatLockdown", "InputUtil", "LibStub",
 	"MAXEMOTEINDEX", "Mixin", "NORMAL_FONT_COLOR", "PlaySound", "SOUNDKIT", "strtrim", "tContains", "TextEmoteSpeechList",
-	"UIParent", "UnitFactionGroup", "VOICEMACRO_LABEL",
+	"UIParent", "UnitExists", "UnitFactionGroup", "VOICEMACRO_LABEL",
 }
 files["tests"] = { std = "+busted" }
