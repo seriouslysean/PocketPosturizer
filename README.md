@@ -14,11 +14,8 @@ Hands too full to wave or say thanks? Pocket Posturizer zaps you into the perfec
 
 ## Features
 
-- Opens a wheel of emotes at your mouse with one key
-- Sends the emote you point at when you let go
-- Lets you pick the emote for each spot on the wheel
-- Shows what an emote says with a target and without one
-- Makes a macro for your action bar
+- Opens a wheel of emotes with one key
+- Lets you pick the emotes on it
 
 ## Settings
 
