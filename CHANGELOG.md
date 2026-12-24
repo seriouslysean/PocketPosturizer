@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.0-beta.2 (2026-12-23)
+
+### Fixed
+
+- Remove a test code from the corner of the screen
+- Close the wheel and the emote list when you hide the interface
+
 ## v0.1.0-beta.1 (2026-12-23)
 
 ### Added

@@ -153,6 +153,8 @@ function WheelMixin:OnUpdate()
 end
 
 function WheelMixin:OnHide()
+	-- Hiding the whole interface leaves the wheel shown under it, to come back half closed.
+	self:Hide()
 	self.holding = false
 	self.pointed = nil
 	self:RefreshTooltip()
