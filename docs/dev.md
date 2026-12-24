@@ -12,7 +12,14 @@
 
 ## Emote text
 
-`tools/emotetext.py` writes `Data/EmoteText.lua` from the game's tables. Its header has the commands. Run it for each client build.
+`tools/emotetext.py` writes `Data/EmoteText.lua` from the game's tables. Its header has the commands. Run it for each client build. It refuses to remove or change a line without `--accept`.
+
+## Log
+
+- A beta keeps `wheel opened`, `emote sent`, `emote not sent` with its reason, `editor opened` and `section set`.
+- The `state` line gives Keep Wheel Open, the key and the 8 emotes, once when the world loads and again after a fault if they changed.
+- `wheel opened` gives the pointer and the wheel's center, so a wheel in the wrong place shows in the log.
+- A release keeps `art missing` and the `state` line.
 
 ## Development commands
 

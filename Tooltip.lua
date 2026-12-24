@@ -15,8 +15,11 @@ function ns.HasTooltip(token)
 	return TEXT[token] ~= nil
 end
 
--- Fills the tooltip its caller has placed: the command, then what you read with a target and with none.
+local owner, shown
+
+-- Place the tooltip before calling this.
 function ns.FillTooltip(token)
+	owner, shown = GameTooltip:GetOwner(), token
 	local text = TEXT[token]
 	GameTooltip_SetTitle(GameTooltip, ns.EmoteCommand(token))
 	if text.target then
@@ -30,4 +33,11 @@ function ns.FillTooltip(token)
 		AddVariant(RADIAL_LABEL_NO_TARGET, text.alone)
 	end
 	GameTooltip:Show()
+end
+
+-- The open tooltip names the target, which can change under it.
+function ns.RefreshTooltip()
+	if owner and GameTooltip:IsShown() and GameTooltip:IsOwned(owner) then
+		ns.FillTooltip(shown)
+	end
 end

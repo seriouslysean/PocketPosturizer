@@ -1,7 +1,8 @@
 local addonName, ns = ...
 local toolkit = ns.toolkit
 
--- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml).
+-- Shape and art of Blizzard's gamepad radial (GamepadRadial.lua, GamepadRadial.xml). The sizes are the atlases' widths in
+-- UiTextureAtlasMember, build 1.60.1.71619.
 local SECTIONS = 8
 local SECTION_ANGLE = 360 / SECTIONS
 local SECTION_DISTANCE = 150
@@ -69,7 +70,9 @@ end
 
 function WheelMixin:Token(index)
 	local token = ns.db.wheel[index]
-	return token and ns.EmoteForCharacter(token)
+	token = token and ns.EmoteForCharacter(token)
+	-- A saved emote a client update took away counts as empty.
+	return token and ns.EmoteCommand(token) and token
 end
 
 -- Editing sends nothing, so a chat restriction does not grey it.
@@ -164,7 +167,7 @@ function WheelMixin:Send()
 	local index = self.pointed
 	local token = index and self:Token(index)
 	if not token then
-		ns.module.log.working("emote not sent", "reason", index and "empty" or "center")
+		ns.module.log.beta("emote not sent", "reason", index and "empty" or "center")
 		return
 	end
 	if self.locked then
@@ -173,7 +176,8 @@ function WheelMixin:Send()
 	end
 	-- With no target named, the game uses the player's own, or nobody. True back means the game refused it.
 	local refused = C_ChatInfo.PerformEmote(token)
-	ns.module.log.beta("emote sent", "emote", token, "refused", refused == true, "combat", (InCombatLockdown()))
+	ns.module.log.beta("emote sent", "emote", token, "refused", refused == true, "targeted", UnitExists("target"),
+		"combat", (InCombatLockdown()))
 end
 
 function WheelMixin:OnClick(button)
@@ -199,7 +203,7 @@ end
 
 function WheelMixin:Assign(token)
 	ns.db.wheel[self.editing] = token
-	ns.module.log.working("section set", "section", self.editing, "emote", token or "none")
+	ns.module.log.beta("section set", "section", self.editing, "emote", token or "none")
 	self:Refresh()
 	ns.MarkList(token)
 end
@@ -224,17 +228,13 @@ local function Wheel()
 	return wheel
 end
 
-local function ChatLocked()
-	return C_RestrictedActions.IsAddOnRestrictionActive(Enum.AddOnRestrictionType.Chat)
-end
-
-local function Show(self, x, y, clickable)
-	self.locked = ChatLocked()
+-- Place the wheel before calling this.
+local function Show(self, clickable)
+	self.locked = C_RestrictedActions.IsAddOnRestrictionActive(Enum.AddOnRestrictionType.Chat)
 	self.startX, self.startY = InputUtil.GetCursorPosition(UIParent)
-	self.moved = false
+	-- The editor opens away from the pointer, so its first click counts.
+	self.moved = self.editing ~= nil
 	self:EnableMouse(clickable)
-	self:ClearAllPoints()
-	self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x, y)
 	self:Show()
 	self:Raise()
 	self:Refresh()
@@ -245,9 +245,14 @@ local function OpenAtPointer(holding)
 	local self = Wheel()
 	self.holding = holding
 	self:SetFrameStrata("DIALOG")
-	local x, y = InputUtil.GetCursorPosition(UIParent)
-	Show(self, x, y, not holding)
-	ns.module.log.working("wheel opened", "hold", holding, "locked", self.locked, "combat", (InCombatLockdown()))
+	InputUtil.AnchorRegionToCursor(self, "CENTER")
+	Show(self, not holding)
+	if ns.module.log.BETA then
+		-- The two points differ where the screen's edge moved the wheel in.
+		local x, y = self:GetCenter()
+		ns.module.log.beta("wheel opened", "hold", holding, "locked", self.locked, "combat", (InCombatLockdown()),
+			"pointer_x", self.startX, "pointer_y", self.startY, "wheel_x", x, "wheel_y", y)
+	end
 end
 
 local function Toggle()
@@ -265,12 +270,14 @@ function ns.EditWheel()
 	local list = ns.WheelList()
 	self:SetFrameStrata("FULLSCREEN_DIALOG")
 	self.editing = 1
-	local x, y = UIParent:GetCenter()
-	Show(self, x - list:GetWidth() / 2, y, true)
+	self:ClearAllPoints()
+	self:SetPoint("CENTER", UIParent, "CENTER", -list:GetWidth() / 2, 0)
+	Show(self, true)
 	list:ClearAllPoints()
 	list:SetPoint("LEFT", self, "RIGHT")
 	list:Show()
 	self:Choose(1)
+	ns.module.log.beta("editor opened", "combat", (InCombatLockdown()))
 end
 
 function ns.AssignEmote(token)
