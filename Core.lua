@@ -22,13 +22,14 @@ EventUtil.ContinueOnAddOnLoaded(addonName, function()
 	ns.db = toolkit:LoadSaved(ns.module, addonName .. "DB", { schema = 1, migrations = {},
 		defaults = { wheel = DEFAULT_WHEEL }, character = addonName .. "CharDB" })
 	ns.options = toolkit:CharacterSettings(ns.module, ns.db)
-	toolkit:StartLog(ns.module, ns.db, {})
 end)
 
 toolkit:EventFrame(ns.module, {
 	-- The key binding row needs Bindings.xml read, which is after this addon's own load.
 	PLAYER_LOGIN = function()
 		ns.InitSettings()
+		-- After the page is finished, or the kit takes a player's build for a working one and shows its code in the corner.
+		toolkit:StartLog(ns.module, ns.db, {})
 	end,
 	PLAYER_TARGET_CHANGED = function()
 		ns.RefreshTooltip()
