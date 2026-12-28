@@ -35,5 +35,4 @@ Open an issue on [GitHub](https://github.com/seriouslysean/PocketPosturizer/issu
 
 `_forever_\WTF\Account\<account>\SavedVariables\PocketPosturizer.lua`
 
-Part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).
-
+Pocket Posturizer is a World of Warcraft Forever addon for sending emotes from a wheel, part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).
